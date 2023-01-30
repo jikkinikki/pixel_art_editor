@@ -17,6 +17,12 @@ class Pen {
         this.height = height || width;
     }
 
+    changeSize(newWidth, newHeight){
+
+        this.width = newWidth;
+        this.height = newHeight;
+    }
+
     setShape(shape) {
 
         if (this.shapes.includes(shape))

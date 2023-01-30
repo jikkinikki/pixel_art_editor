@@ -24,7 +24,8 @@ class PaintCanvas {
 
         this.grid = new Grid(this);
         // this.pen = new Pen("square", 5, 5);
-        this.pen = new Pen("circle", 9, 0, this);
+        this.pen = new Pen("circle", 2, 0, this);
+        this.eraser = new Pen("circle", 6, 0, this);
         this.canvasHistory = new CanvasHistory(this);
         this.selection = new Selection(this);
         this.inputHandler = new InputHandler(this);
@@ -168,7 +169,25 @@ class PaintCanvas {
 
     checkIfPosGrid(x, y){
 
-        
+
+    }
+
+    clearColorWithBrushInCurrLayer(xStart, yStart) {
+
+        xStart = Math.floor((xStart / this.scale - this.pen.width / 2));
+        yStart = Math.floor((yStart / this.scale - this.pen.height / 2));
+
+        const pixelsToMod = this.eraser.getCoveredPixels(xStart, yStart);
+
+        for (const pixelData of pixelsToMod) {
+
+            if (pixelData.x >= 0 && pixelData.x < this.width && pixelData.y >= 0 && pixelData.y < this.height)
+                this.getActiveLayer().clearPixelColor(pixelData.x, pixelData.y);
+        }
+
+        for (const pixelData of pixelsToMod)
+            if (pixelData.x >= 0 && pixelData.x < this.width && pixelData.y >= 0 && pixelData.y < this.height)
+                this.revalidatePixel(pixelData.x, pixelData.y);
     }
 
     clearPixelColorInCurrLayer(x, y) {
@@ -305,7 +324,7 @@ class PaintCanvas {
         }
         else if (toolBox.checkIfTool("eraser")) {
 
-            this.clearPixelColorInCurrLayer(this.mousePos.x, this.mousePos.y);
+            this.clearColorWithBrushInCurrLayer(this.mousePos.x, this.mousePos.y);
         } else if (toolBox.checkIfTool("fill")) {
 
             this.fillLayer(this.mousePos.x, this.mousePos.y);

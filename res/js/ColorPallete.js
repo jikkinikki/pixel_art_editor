@@ -3,7 +3,7 @@ class ColorPallete {
     constructor() {
 
         this.pallete = [];
-        this.pallete = this.generateRandomPallete(20);
+        this.pallete = this.generateRandomPallete(40);
     }
 
     generateRandomPallete(count) {

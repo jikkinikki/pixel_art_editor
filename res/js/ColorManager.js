@@ -66,28 +66,35 @@ class ColorManager {
         // this.ctx.fillStyle = gradient;
         // this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
+        let amp = 1;
+
         const sliderVal = this.colorPickerSlider.value
-        let yScale = Math.ceil(this.canvas.height / 255);
+        // let yScale = this.canvas.height/(255 * amp);
+        let yScale = Math.floor(this.canvas.height/(255 * amp));
 
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
 
 
-        for (let x = 0; x < 255; x++) {
+        for (let y = 0; y < 255*amp; y++) {
 
             let gradient = this.ctx.createLinearGradient(0, 0, this.canvas.width, 0);
 
             // let i1 = Math.max(255 / 2 - sliderVal, 0);
-            let i1 = 255 -x;
-            let i2 = 255 -x;
+            let i1 = 255 - y;
+            let i2 = 255 - y;
             let i3 = sliderVal;
 
-            gradient.addColorStop(0, `rgb(${i3}, ${i1}, ${i2})`);
+            // gradient.addColorStop(0, `rgb(${i3}, ${i1}, ${i2})`);
+            // gradient.addColorStop(0.5, `rgb(${i2}, ${i3}, ${i1})`);
+            // gradient.addColorStop(1, `rgb(${i1}, ${i2}, ${i3})`);
+
+            gradient.addColorStop(0, `rgb(${i1}, ${i2}, ${i3})`);
             gradient.addColorStop(0.5, `rgb(${i2}, ${i3}, ${i1})`);
-            gradient.addColorStop(1, `rgb(${i1}, ${i2}, ${i3})`);
+            gradient.addColorStop(1, `rgb(${i3}, ${i1}, ${i2})`);
 
             this.ctx.fillStyle = gradient;
-            this.ctx.fillRect(0, x * yScale, this.canvas.width, yScale);
+            this.ctx.fillRect(0, y * yScale, this.canvas.width, yScale);
 
         }
 

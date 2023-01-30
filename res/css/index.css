@@ -39,7 +39,26 @@ button {
 
 .color-pallete div {
   width: 50px;
-  height: 50px;
+  aspect-ratio: 1/1;
   display: inline-block;
+}
+
+.selected-color-in-pallete {
+  border: 5px solid #3d3d3d;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+}
+
+.window {
+  background-color: #303349;
+  border: 5px solid #3d405b;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  vertical-align: top;
+}
+
+#colors-picker {
+  width: 100%;
+  aspect-ratio: 1/1;
 }
 /*# sourceMappingURL=index.css.map */

@@ -63,6 +63,11 @@ class InputHandler {
                 up: () => { toolBox.tool = "pen" },
                 move: () => { }
 
+            },
+
+            q: {
+
+                down: () => {console.log("aa");let img = this.paintCanvas.canvas.toDataURL("image/png");document.write('<img src="'+img+'"/>');}
             }
         }
     }

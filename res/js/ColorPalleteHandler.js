@@ -17,8 +17,6 @@ class ColorPalleteHandler {
             const currColor = pallete.pallete[i];
             const newDiv = createElem("div", "", colorPalleteDiv, "", []);
 
-            console.log(currColor.rgbaColor);
-
             newDiv.style.backgroundColor = currColor.rgbaColor;
 
             this._colorHtml.push(newDiv);
@@ -27,8 +25,9 @@ class ColorPalleteHandler {
 
                 colorManager.currColor = currColor;
 
-                for (const iterator of object) {
+                for (const elem of this._colorHtml) {
                     
+                    elem.classList.remove("selected-color-in-pallete");
                 }
 
                 newDiv.classList.add("selected-color-in-pallete");

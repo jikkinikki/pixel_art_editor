@@ -22,12 +22,6 @@
             height: 100%;
         }
 
-        .window {
-
-            /* background-color: gray; */
-            vertical-align: top;
-        }
-
         body {
             overflow: hidden;
         }
@@ -76,6 +70,10 @@
         #layers-and-frames>div>div+div {
 
             text-align: center;
+        }
+
+        div{
+            overflow: hidden;
         }
 
         /* 

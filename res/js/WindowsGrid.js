@@ -12,7 +12,7 @@ class WindowsGrid {
         };
 
         this.addConatiner(0, 1, createElem("div", "", "", "color-handler", ["window"]));
-        
+
         this.addConatiner(1, -1, createElem("div", "", "", "color-pallete", ["color-pallete"]));
 
         const canvasSetup = createElem("div", "", "", "", []);
@@ -28,12 +28,15 @@ class WindowsGrid {
 
         this.addConatiner(0, 2, createElem("div", "", "", "canvas-div", ["window"]), 0.7);
         this.addConatiner(2, 21, createElem("div", "", "", "tools", []));
+        this.addConatiner(2, 24, createElem("div", "", "", "curr-tool-settings", []));
         this.addConatiner(2, 22, paintCanvasDiv);
         this.addConatiner(2, 23, createElem("div", "", "", "layers-and-frames", []));
 
         this.changeSize(22, 0.88);
         this.changeSize(21, 0.03);
 
+        this.setupDivLayout(1, [0.5, 0.45, 0.05])
+        this.setupDivLayout(2, [0.03, 0.03, 0.82, 0.12])
 
         // <div id="layers-and-frames" class="center">
 
@@ -58,6 +61,32 @@ class WindowsGrid {
             for (const childContainer of currContiner.content) {
 
                 containers.push(childContainer);
+            }
+        }
+    }
+
+    setupDivLayout(containerId, layout) {
+
+        const container = this.getContainerFromId(containerId);
+        let i = 0;
+
+        if (container.dir == "h") {
+            for (const childContainer of container.content) {
+
+                childContainer.size = layout[i];
+                childContainer.html.style.width = (childContainer.size * 100) + "%";
+
+                i++
+            }
+
+        } else {
+
+            for (const childContainer of container.content) {
+
+                childContainer.size = layout[i];
+                childContainer.html.style.height = (childContainer.size * 100) + "%";
+
+                i++
             }
         }
     }
