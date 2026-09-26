@@ -1,0 +1,67 @@
+TOOLS:
+rectangle
+circle
+line
+
+fill - continues, all layers
+color picker - all layer
+eraser - all layers
+pen - shape
+color modifier - brighten, darken 
+area-modifier - smoothen, mix, sharpen
+quick shape that connects start to end, fill if user wants 
+polygon tool
+depth mask tool - smart select areas that might be connected, shapes (e.g. head is round. Smart selects objects that dont have colors next to them and moves them back, set intesity and steps)
+ - depth mask can add shadows but also pushed out/pushed in areas automatically, there is also apply button that applys mask, apply mask with fill, apply to entire layer
+auto outline - either color or smart that uses close colors, can also recolor outline
+
+set opacity and make it display correctly
+
+play frames
+move between frames
+drag select frames
+link frames
+disp if frame is not empty
+make edits appear in all selected cells, show a little tick that alerts user that this happend, maybe just first time for the selection, maybe have a "work with selected" btn pop up
+
+add text
+
+resize windows
+multiple frames
+pop out any window to a new window
+
+icons for all tools, popup
+
+color pallete - add color, remove color, modify color, sort modes, import pallete(done by importing an image and then picking out all colors to a pallete) fast swap colors(smart for shading)
+
+iamge/layer modifier
+simplify/mass change colors (select color(s) that becomes other color)
+
+läs mer om "willReadFrequently" 
+
+selection
+
+export image
+import image
+export animation
+import image as layer
+
+fix colors
+
+EXTRAS:
+color pallete make helper
+add tile sets and select areas to apply that tile set
+advanced shadow caster - draw depth map and decide sun direction/position
+
+Future:
+prettyfi
+3d
+animation frames helper that helps user create animations with guides, it shows the tructure to follow for the animation
+animation skeleton that auto moves pixel
+have a part of the image being connected to another e.g. tiles. when changing the base image all the other ones will change as well.
+-----------------------------------------
+DONE:
+hand tool to move
+
+100 20 => 2000/2 => 1000
+1000 20 => 2000/2 => 1000

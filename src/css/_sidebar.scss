@@ -1,0 +1,101 @@
+// Left sidebar: color palette, current color swatch, and the HSV color picker.
+
+#color-handler {
+
+    display: inline-flex;
+    flex-direction: column;
+    width: 30%;
+    height: 100%;
+    max-width: 350px;
+
+}
+
+.color-pallete {
+
+    display: flex !important;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 3px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+
+    div {
+        box-sizing: border-box;
+        border: 1px solid rgb(101, 101, 101);
+        // width: calc(20% - 4px);
+        width: 25px;
+        aspect-ratio: 1/1;
+    }
+}
+
+.selected-color-in-pallete {
+
+    border: 3px solid rgb(228, 228, 228) !important;
+}
+
+#curr-color-disp {
+
+    flex: 0 0 50px;
+}
+
+.color-picker-wrapper {
+
+    // flex: 0 0 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#colors-picker {
+
+    width: 100%;
+    aspect-ratio: 1/1;
+    cursor: crosshair;
+}
+
+.hue-slider,
+.opacity-slider {
+
+    flex: 0 0 auto;
+    margin: 8px 0px;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+    box-shadow: none;
+
+    &::-webkit-slider-thumb {
+
+        -webkit-appearance: none;
+        width: 8px;
+        height: 22px;
+        background-color: white;
+        border: 1px solid #303349;
+        border-radius: 2px;
+        cursor: pointer;
+    }
+
+    &::-moz-range-thumb {
+
+        width: 8px;
+        height: 22px;
+        background-color: white;
+        border: 1px solid #303349;
+        border-radius: 2px;
+        cursor: pointer;
+    }
+
+    &::-moz-range-track {
+
+        background: transparent;
+    }
+}
+
+.hue-slider {
+
+    background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pixel art maker</title>
+    <link rel="stylesheet" href="src/css/index.css">
+
+    <style>
+        html {
+
+            height: 100%;
+        }
+
+        #brush-display {
+
+            width: 200px;
+            height: 100px;
+            position: absolute;
+            top: 100px;
+            left: 200px;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.851);
+            border: 1px solid gray;
+            border-radius: 4px;
+        }
+
+        body {
+
+            margin: 0px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+
+        }
+
+        main>div {
+            height: 100%;
+        }
+
+        #tools {
+
+            /* margin-left: 50%; */
+            /* transform: translateX(-50%); */
+        }
+
+        #layers-and-frames {
+
+            height: 100px;
+            width: 500px;
+            /* border: 1px solid black; */
+        }
+
+        #layers-and-frames>div {
+
+            height: 20px;
+            width: 100%;
+            /* border: 1px solid wheat; */
+            color: wheat;
+        }
+
+        #layers-and-frames>div:first-of-type {
+
+            border-top: 1px solid wheat;
+        }
+
+        #layers-and-frames>div:last-of-type {
+
+            border-bottom: 1px solid wheat;
+        }
+
+        #layers-and-frames>div>div:first-of-type {
+
+            width: 90px;
+            padding-left: 3px;
+        }
+
+        #layers-and-frames>div>div {
+
+            height: 100%;
+            aspect-ratio: 1/1;
+            border: 1px solid wheat;
+            display: inline-block;
+            /* vertical-align: top; */
+        }
+
+        #layers-and-frames>div>div+div {
+
+            text-align: center;
+        }
+
+        div {
+            overflow: hidden;
+        }
+
+        /* 
+        .center {
+
+            margin-left: 50%;
+            transform: translateX(-50%);
+        } */
+
+        .curr-frame-mark {
+
+            background-color: #e07a5f;
+        }
+
+    </style>
+
+</head>
+
+<body onselectstart="return false">
+
+    <div id="new-image-window" class="modal-window">
+
+        <h2>New Image</h2>
+
+        <label for="width-inp">width</label>
+        <input type="number" name="width-inp" id="width-inp">
+        <br>
+        <br>
+        <label for="height-inp">height</label>
+        <input type="number" name="height-inp" id="height-inp">
+        <button id="new-img-btn">Create</button>
+        <button id="new-img-cancel-btn">Cancel</button>
+
+    </div>
+
+    <main>
+    </main>
+
+</body>
+
+<script>
+    window.addEventListener("contextmenu", e => e.preventDefault());
+</script>
+
+<script type="module" src="src/js/init/on_page_load.js"></script>
+
+</html>

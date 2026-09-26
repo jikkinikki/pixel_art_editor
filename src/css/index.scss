@@ -1,0 +1,139 @@
+@use "sidebar";
+
+:root {
+
+    --orange: #e07a5f;
+}
+
+body {
+
+    background-color: #3d405b;
+}
+
+canvas {
+
+    background-color: rgb(238, 238, 238);
+    box-shadow: inset 0px 0px 3px 0px #3d405b;
+}
+
+button {
+
+    background-color: #f4f1de;
+    border: none;
+    width: 85px;
+    height: 25px;
+    margin: 0px 6px 0px 0px;
+    box-shadow: 0px 0px 3px #4a4e6e;
+    border-radius: 2px;
+}
+
+#tools {
+
+    display: flex !important;
+    flex-wrap: wrap;
+
+    height: auto !important;
+    margin-bottom: 10px;
+
+    button {
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding-inline: 0px;
+        width: 70px !important;
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.tool-icon {
+
+    width: 16px;
+    height: 16px;
+}
+
+#frame-layer-controls {
+
+    display: flex !important;
+    flex-wrap: wrap;
+
+    height: auto !important;
+    margin-bottom: 6px;
+}
+
+.selected-tool {
+
+    background-color: #e07a5f;
+    color: black;
+}
+
+.selected-shape {
+
+    background-color: #e07a5f;
+    color: black;
+}
+
+.frame-dot-empty {
+
+    border-radius: 100px;
+    border: 1px solid wheat;
+    width: 60%;
+    height: 60%;
+    margin: 15% 0px 0px 15%;
+    display: inline-block;
+}
+
+.window {
+
+    background-color: #303349;
+    border: 5px solid #3d405b;
+    box-sizing: border-box;
+    vertical-align: top;
+}
+
+.top-bar {
+
+    display: flex;
+    align-items: center;
+    // gap: 6px;
+    flex-shrink: 0;
+    margin-bottom: 5px;
+    background-color: #303349;
+    // box-shadow: 0px 0px 3px #4a4e6e;
+
+    button {
+
+        border-radius: 0px;
+        box-shadow: none;
+        margin: 0px;
+        background-color: rgba(128, 128, 128, 0);
+        color: rgb(216, 216, 216);
+        text-align: left;
+        width: auto;
+
+        &:hover {
+            background-color: #5b5493;
+        }
+    }
+}
+
+.modal-window {
+
+    visibility: hidden;
+    position: absolute;
+    width: 300px;
+    height: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgb(226, 226, 226);
+    border: 1px solid gray;
+    border-radius: 3px;
+    z-index: 100;
+}
+
