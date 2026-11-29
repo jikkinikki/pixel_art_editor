@@ -24,6 +24,10 @@ export function newCanvas(width, height) {
 
     let startTime = Date.now();
 
+    // Only one canvas is shown at a time, so take the previous one off the page.
+    if (currCanvas && currCanvas != "null")
+        currCanvas.canvas.remove();
+
     const renderer = new Renderer(width, height, paintCanvasDiv);
     mainCanvases.push(renderer);
     currCanvas = renderer;
@@ -68,12 +72,20 @@ document.getElementById("new-img-btn").addEventListener("click", () => {
     const height = parseInt(document.getElementById("height-inp").value) || 32;
 
     newCanvas(width, height);
+    // InputHandler keeps its own renderer reference, so point it at the new canvas.
+    inputHandler.renderer = currCanvas;
     document.getElementById("new-image-window").style.visibility = "hidden";
 });
 
 document.getElementById("new-img-cancel-btn").addEventListener("click", () => {
 
     document.getElementById("new-image-window").style.visibility = "hidden";
+});
+
+// Ask before a reload / tab close discards the current image.
+window.addEventListener("beforeunload", (event) => {
+    event.preventDefault();
+    event.returnValue = "";
 });
 
 document.addEventListener("wheel", (event) => {
